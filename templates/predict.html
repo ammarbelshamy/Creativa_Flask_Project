@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>House Price Predictor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #e0f7fa, #b2ebf2);
+      font-family: Arial, sans-serif;
+    }
+    .card-result {
+      animation: fadeIn 0.8s ease-in-out;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      border-left: 5px solid green;
+    }
+    .form-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #007bff;
+    }
+    .form-group {
+      position: relative;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand fs-3" href="#">House Price Predictor</a>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+    <h1 class="text-center mb-4">Predict Your House Price 🏠</h1>
+
+    <form method="POST" action="{{ url_for('predict_form') }}" class="row g-3 justify-content-center mb-5">
+      
+      <div class="col-md-3 form-group">
+        <span class="form-icon">🏗️</span>
+        <input type="number" name="OverallQual" class="form-control ps-4" placeholder="Overall Quality" required>
+      </div>
+
+      <div class="col-md-3 form-group">
+        <span class="form-icon">📏</span>
+        <input type="number" name="GrLivArea" class="form-control ps-4" placeholder="Living Area (sqft)" required>
+      </div>
+
+      <div class="col-md-3 form-group">
+        <span class="form-icon">🚗</span>
+        <input type="number" name="GarageCars" class="form-control ps-4" placeholder="Garage Cars" required>
+      </div>
+
+      <div class="col-md-3 form-group">
+        <span class="form-icon">🏠</span>
+        <input type="number" name="TotalBsmtSF" class="form-control ps-4" placeholder="Basement Area (sqft)" required>
+      </div>
+
+      <div class="col-md-3 form-group">
+        <span class="form-icon">🛁</span>
+        <input type="number" name="FullBath" class="form-control ps-4" placeholder="Full Bathrooms" required>
+      </div>
+
+      <div class="col-md-3 form-group">
+        <span class="form-icon">⏳</span>
+        <input type="number" name="HouseAgeAtSale" class="form-control ps-4" placeholder="House Age at Sale" required>
+      </div>
+
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-success w-100" id="predict-btn">Predict</button>
+      </div>
+
+    </form>
+
+    {% if prediction %}
+    <div class="card card-result mx-auto mb-4" style="max-width: 500px;">
+      <div class="card-body text-center">
+        <h5 class="card-title text-success">Predicted Price 💰</h5>
+        <p class="card-text fs-4">${{ prediction | round(2) }}</p>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const form = document.querySelector('form');
+    const btn = document.getElementById('predict-btn');
+    form.addEventListener('submit', () => { 
+      btn.disabled = true; 
+      btn.innerText = "Predicting..."; 
+    });
+  </script>
+</body>
+</html>
